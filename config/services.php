@@ -5,6 +5,10 @@ use League\Container\Container;
 use League\Container\Argument\Literal\StringArgument;
 use Framework\Routing\Router;
 use Framework\Routing\RouterInterface;
+use Symfony\Component\Dotenv\Dotenv;
+
+$dotenv = new Dotenv();
+$dotenv->bootenv(BASE_DIR . '/.env');
 
 // Application parameters
 
@@ -18,7 +22,7 @@ $container->delegate(
     new League\Container\ReflectionContainer()
 );
 
-$container->add('APP_ENV', new StringArgument('local'));
+$container->add('APP_ENV', new StringArgument(getenv('APP_ENV')));
 
 $container->add(RouterInterface::class, Router::class)
     ->setShared(true);
