@@ -1,0 +1,16 @@
+{
+    "name": "user/framework",
+    "autoload": {
+        "psr-4": {
+            "Framework\\":"src/"
+        }
+    },
+
+    "require": {
+        "nikic/fast-route": "^1.3",
+        "league/container": "^5.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    }
+}
