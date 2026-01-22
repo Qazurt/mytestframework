@@ -8,12 +8,14 @@ use League\Container\Container;
 
 class Kernel
 {
-    private string $appEnv = 'local';
+    private string $appEnv;
 
     public function __construct(
         private Router $router,
         private Container $container
-    ) {}
+    ) {
+        $this->appEnv = $container->get('APP_ENV');
+    }
 
     public function handle(Request $request): Response
     {
