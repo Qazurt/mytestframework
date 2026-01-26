@@ -35,4 +35,9 @@ $container->add(Kernel::class)
     ->addArgument($container)
     ->setShared(true);
 
+$container->addShared('twig-loader', \Twig\Loader\FilesystemLoader::class)
+    ->addArgument('views');
+$container->addShared(\Twig\Environment::class)
+    ->addArgument('twig-loader');
+
 return $container;
