@@ -3,16 +3,14 @@
 namespace App\Controllers;
 
 use Framework\Http\Response;
+use Framework\Controller\AbstractController;
 
-class HomeController
+class HomeController extends AbstractController
 {
-
-    public function __construct(
-        private \Twig\Environment $twig) {}
-
     public function index()
     {
-        dd($this->twig);
+        $twig = $this->container->get('twig');
+        dd($twig);
         return new Response('Hello from HomeController');
     }
 }

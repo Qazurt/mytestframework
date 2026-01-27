@@ -5,6 +5,7 @@ use League\Container\Container;
 use League\Container\Argument\Literal\StringArgument;
 use Framework\Routing\Router;
 use Framework\Routing\RouterInterface;
+use Framework\Controller\AbstractController;
 use Symfony\Component\Dotenv\Dotenv;
 
 $dotenv = new Dotenv();
@@ -37,7 +38,10 @@ $container->add(Kernel::class)
 
 $container->addShared('twig-loader', \Twig\Loader\FilesystemLoader::class)
     ->addArgument('views');
-$container->addShared(\Twig\Environment::class)
+$container->addShared('twig', \Twig\Environment::class)
     ->addArgument('twig-loader');
+
+$container->inflector(AbstractController::class)
+    ->invokeMethod('setContainer', [$container]);
 
 return $container;
