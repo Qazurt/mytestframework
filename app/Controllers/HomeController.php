@@ -9,8 +9,6 @@ class HomeController extends AbstractController
 {
     public function index()
     {
-        $twig = $this->container->get('twig');
-        dd($twig);
-        return new Response('Hello from HomeController');
+        return $this->render('home.html.twig');
     }
 }
